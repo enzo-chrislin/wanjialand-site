@@ -242,7 +242,7 @@
 
   /* 7. Consultation Form Handler (Direct Web Submit via Web3Forms + 12s Timeout + Fallback) */
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-  const WEB3FORMS_ACCESS_KEY = '93a37ca2-1398-43af-99b0-cfa69783ec1f';
+  const WEB3FORMS_ACCESS_KEY = '38ee3ce1-c61d-4dcd-a0e1-091fc3f5c768';
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
   const formFeedback = document.getElementById('formFeedback');
