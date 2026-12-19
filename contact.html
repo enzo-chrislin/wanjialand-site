@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>預約諮詢與聯絡我們 | 萬甲代書地政士事務所</title>
+  <title>聯絡我們 | 萬甲代書地政士事務所</title>
   <meta name="description" content="聯絡萬甲代書地政士事務所：服務專線 02-2303-8801、黃福生先生 0935-565-695、台北市萬華區寶興街 59 號，提供網頁直接送出線上諮詢表單。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,11 +56,12 @@
         <a href="calculator.html">房貸試算</a>
         <a href="properties.html">萬甲房屋</a>
         <a href="faq.html">常見問題</a>
+        <a href="contact.html" class="active">聯絡我們</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換為夜間模式" aria-pressed="false">☾</button>
-        <a href="contact.html" class="nav-cta">預約諮詢</a>
+        <a href="contact.html#inquiry-form" class="nav-cta">預約諮詢</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -72,9 +73,9 @@
         <nav class="breadcrumb" aria-label="頁面路徑">
           <a href="index.html">首頁</a>
           <span class="sep">/</span>
-          <strong>預約諮詢</strong>
+          <strong>聯絡我們</strong>
         </nav>
-        <h1>聯絡萬甲・預約專業諮詢</h1>
+        <h1>聯絡我們・預約專業諮詢</h1>
         <p>填寫下方表單按下送出即可直接寄送至事務所信箱，也歡迎直接致電專線與我們聯繫，由專業地政士團隊為您服務。</p>
       </div>
     </section>
@@ -129,7 +130,7 @@
             </div>
           </div>
 
-          <div class="form-card">
+          <div class="form-card" id="inquiry-form">
             <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
               <input type="hidden" name="access_key" value="38ee3ce1-c61d-4dcd-a0e1-091fc3f5c768" />
               <input type="hidden" name="from_name" value="萬甲代書地政士事務所官網" />
@@ -184,6 +185,23 @@
             </form>
           </div>
         </div>
+
+        <div class="map-shell">
+          <div class="map-header">
+            <div>
+              <h3>事務所位置地圖</h3>
+              <p>台北市萬華區寶興街 59 號（歡迎提前來電或線上預約面談時間）</p>
+            </div>
+            <a href="https://maps.google.com/?q=台北市萬華區寶興街59號" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy btn-sm">在 Google 地圖開啟導航 ↗</a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="萬甲代書地政士事務所位置地圖（台北市萬華區寶興街59號）"
+            src="https://maps.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E5%AF%B6%E8%88%88%E8%A1%9759%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
       </div>
     </section>
   </main>
@@ -224,7 +242,7 @@
             <li><a href="calculator.html">房貸月付金試算</a></li>
             <li><a href="properties.html">萬甲房屋精選</a></li>
             <li><a href="faq.html">常見問題</a></li>
-            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
           </ul>
         </div>
         <div>

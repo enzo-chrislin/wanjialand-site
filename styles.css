@@ -196,8 +196,8 @@ button, input, select, textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: 0.94rem;
+  gap: 18px;
+  font-size: 0.92rem;
   font-weight: 500;
 }
 
@@ -1547,6 +1547,45 @@ section.section {
   opacity: 0.68;
   cursor: wait;
   transform: none;
+}
+
+/* Contact Map Card */
+.map-shell {
+  margin-top: 40px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.map-header {
+  padding: 22px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.map-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.map-header p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.map-frame {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  display: block;
 }
 
 .form-feedback h4 {
