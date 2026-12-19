@@ -1,0 +1,274 @@
+/* ==========================================================================
+   萬甲代書地政士事務所 — Interactive Logic
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* 1. Theme Toggle (Light / Dark Mode) */
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('wanjia-theme', theme);
+    } catch (e) {}
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      themeToggle.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', isDark ? '切換為日間模式' : '切換為夜間模式');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+  }
+
+  const initialTheme = root.getAttribute('data-theme') || 'light';
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* 2. Sticky Header Shadow & Mobile Menu */
+  const header = document.getElementById('siteHeader');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 24);
+    if (backToTop) backToTop.classList.toggle('visible', y > 480);
+  }, { passive: true });
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  }
+
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* 3. Service Category Filters */
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const serviceCards = document.querySelectorAll('.service-card');
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      const category = pill.getAttribute('data-filter');
+      serviceCards.forEach((card) => {
+        const match = category === 'all' || card.getAttribute('data-category') === category;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  /* 4. Pre-fill Contact Form from Service Cards or Property Showcase */
+  const serviceSelect = document.getElementById('inquiryService');
+  const messageField = document.getElementById('inquiryMessage');
+
+  document.querySelectorAll('[data-prefill-service]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const targetService = trigger.getAttribute('data-prefill-service');
+      const targetNote = trigger.getAttribute('data-prefill-note');
+      if (serviceSelect && targetService) {
+        serviceSelect.value = targetService;
+      }
+      if (messageField && targetNote && !messageField.value.trim()) {
+        messageField.value = targetNote;
+      }
+    });
+  });
+
+  /* 5. Interactive Mortgage Calculator */
+  const priceInput = document.getElementById('calcPrice');
+  const ltvInput = document.getElementById('calcLtv');
+  const ltvDisplay = document.getElementById('calcLtvVal');
+  const rateInput = document.getElementById('calcRate');
+  const yearsSelect = document.getElementById('calcYears');
+
+  const monthlyEl = document.getElementById('resMonthly');
+  const downEl = document.getElementById('resDown');
+  const loanEl = document.getElementById('resLoan');
+  const interestEl = document.getElementById('resInterest');
+  const totalEl = document.getElementById('resTotal');
+  const barDown = document.getElementById('barDown');
+  const barLoan = document.getElementById('barLoan');
+  const legendDown = document.getElementById('legendDown');
+  const legendLoan = document.getElementById('legendLoan');
+
+  function formatTWD(num) {
+    return Math.round(num).toLocaleString('zh-TW');
+  }
+
+  function updateCalculator() {
+    if (!priceInput || !ltvInput || !rateInput || !yearsSelect) return;
+
+    const priceWan = Math.max(50, Number(priceInput.value) || 0);
+    const ltv = Math.min(90, Math.max(10, Number(ltvInput.value) || 80));
+    const annualRate = Math.max(0.1, Number(rateInput.value) || 2.185);
+    const years = Math.max(5, Number(yearsSelect.value) || 30);
+
+    if (ltvDisplay) ltvDisplay.textContent = `${ltv}%`;
+
+    const totalPrice = priceWan * 10000;
+    const loanAmount = totalPrice * (ltv / 100);
+    const downPayment = totalPrice - loanAmount;
+
+    const monthlyRate = annualRate / 100 / 12;
+    const months = years * 12;
+    const factor = Math.pow(1 + monthlyRate, months);
+    const monthlyPayment = (loanAmount * monthlyRate * factor) / (factor - 1);
+    const totalPayment = monthlyPayment * months;
+    const totalInterest = Math.max(0, totalPayment - loanAmount);
+
+    if (monthlyEl) monthlyEl.textContent = `NT$ ${formatTWD(monthlyPayment)}`;
+    if (downEl) downEl.textContent = `${(downPayment / 10000).toFixed(1).replace(/\.0$/, '')} 萬元`;
+    if (loanEl) loanEl.textContent = `${(loanAmount / 10000).toFixed(1).replace(/\.0$/, '')} 萬元`;
+    if (interestEl) interestEl.textContent = `${(totalInterest / 10000).toFixed(1)} 萬元`;
+    if (totalEl) totalEl.textContent = `${(totalPayment / 10000).toFixed(1)} 萬元`;
+
+    const downPct = 100 - ltv;
+    if (barDown) barDown.style.width = `${downPct}%`;
+    if (barLoan) barLoan.style.width = `${ltv}%`;
+    if (legendDown) legendDown.textContent = `自備款 ${downPct}%`;
+    if (legendLoan) legendLoan.textContent = `銀行貸款 ${ltv}%`;
+  }
+
+  [priceInput, ltvInput, rateInput, yearsSelect].forEach((el) => {
+    if (el) el.addEventListener('input', updateCalculator);
+    if (el) el.addEventListener('change', updateCalculator);
+  });
+
+  const presetBtns = document.querySelectorAll('.preset-btn');
+  function applyPreset(price, ltv, rate, years) {
+    if (priceInput) priceInput.value = price;
+    if (ltvInput) ltvInput.value = ltv;
+    if (rateInput) rateInput.value = rate;
+    if (yearsSelect) yearsSelect.value = years;
+    updateCalculator();
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      presetBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyPreset(
+        btn.getAttribute('data-price'),
+        btn.getAttribute('data-ltv'),
+        btn.getAttribute('data-rate'),
+        btn.getAttribute('data-years')
+      );
+    });
+  });
+
+  // Property card one-click calc link
+  const propCalcBtn = document.getElementById('calcPropertyBtn');
+  if (propCalcBtn) {
+    propCalcBtn.addEventListener('click', () => {
+      presetBtns.forEach((b) => b.classList.remove('active'));
+      const firstPreset = document.querySelector('.preset-btn[data-price="480"]');
+      if (firstPreset) firstPreset.classList.add('active');
+      applyPreset(480, 80, 2.185, 30);
+    });
+  }
+
+  updateCalculator();
+
+  /* 6. FAQ Accordion */
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const btn = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    if (!btn || !answer) return;
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-question');
+        const otherAns = other.querySelector('.faq-answer');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherAns) otherAns.style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = `${answer.scrollHeight}px`;
+      }
+    });
+  });
+
+  /* 7. Consultation Form Handler (Static-Site Ready with Mailto + Clipboard) */
+  const contactForm = document.getElementById('contactForm');
+  const formFeedback = document.getElementById('formFeedback');
+  const mailtoBtn = document.getElementById('mailtoSendBtn');
+  const copyInquiryBtn = document.getElementById('copyInquiryBtn');
+  let lastFormattedSummary = '';
+
+  if (contactForm && formFeedback) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = (document.getElementById('inquiryName')?.value || '').trim();
+      const phone = (document.getElementById('inquiryPhone')?.value || '').trim();
+      const email = (document.getElementById('inquiryEmail')?.value || '').trim();
+      const service = (document.getElementById('inquiryService')?.value || '').trim();
+      const message = (document.getElementById('inquiryMessage')?.value || '').trim();
+
+      lastFormattedSummary = [
+        '【萬甲代書地政士事務所｜線上諮詢單】',
+        `姓名：${name}`,
+        `聯絡電話：${phone}`,
+        `電子信箱：${email || '未填寫'}`,
+        `諮詢項目：${service}`,
+        `案件說明：${message}`
+      ].join('\n');
+
+      const subject = encodeURIComponent(`【萬甲代書官網諮詢】${service} - ${name}`);
+      const body = encodeURIComponent(lastFormattedSummary);
+      if (mailtoBtn) {
+        mailtoBtn.setAttribute('href', `mailto:Wanjia8801@yahoo.com.tw?subject=${subject}&body=${body}`);
+      }
+
+      formFeedback.classList.add('show');
+      formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  if (copyInquiryBtn) {
+    copyInquiryBtn.addEventListener('click', async () => {
+      if (!lastFormattedSummary) return;
+      try {
+        await navigator.clipboard.writeText(lastFormattedSummary);
+        const orig = copyInquiryBtn.textContent;
+        copyInquiryBtn.textContent = '已複製諮詢內容 ✓';
+        setTimeout(() => {
+          copyInquiryBtn.textContent = orig;
+        }, 2200);
+      } catch (err) {
+        copyInquiryBtn.textContent = '請手動複製或直接寄信';
+      }
+    });
+  }
+})();
