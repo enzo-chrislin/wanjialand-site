@@ -241,7 +241,7 @@
   });
 
   /* 7. Consultation Form Handler (Direct Web Submit via FormSubmit AJAX + Fallback) */
-  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/Wanjia8801@yahoo.com.tw';
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/sales@enzo.com.tw';
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
   const formFeedback = document.getElementById('formFeedback');
@@ -277,7 +277,7 @@
       if (mailtoBtn) {
         mailtoBtn.setAttribute(
           'href',
-          `mailto:Wanjia8801@yahoo.com.tw?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lastFormattedSummary)}`
+          `mailto:sales@enzo.com.tw?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lastFormattedSummary)}`
         );
       }
 
