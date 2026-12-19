@@ -82,9 +82,23 @@
     });
   });
 
-  /* 4. Pre-fill Contact Form from Service Cards or Property Showcase */
+  /* 4. Pre-fill Contact Form from URL Query Params or In-Page Triggers */
   const serviceSelect = document.getElementById('inquiryService');
   const messageField = document.getElementById('inquiryMessage');
+  const urlParams = new URLSearchParams(window.location.search);
+
+  if (serviceSelect) {
+    const paramService = urlParams.get('service');
+    if (paramService) {
+      const hasOption = Array.from(serviceSelect.options).some((opt) => opt.value === paramService);
+      if (hasOption) serviceSelect.value = paramService;
+    }
+  }
+
+  if (messageField && !messageField.value.trim()) {
+    const paramNote = urlParams.get('note');
+    if (paramNote) messageField.value = paramNote;
+  }
 
   document.querySelectorAll('[data-prefill-service]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -105,6 +119,13 @@
   const ltvDisplay = document.getElementById('calcLtvVal');
   const rateInput = document.getElementById('calcRate');
   const yearsSelect = document.getElementById('calcYears');
+
+  if (priceInput && urlParams.get('price')) {
+    priceInput.value = urlParams.get('price');
+  }
+  if (ltvInput && urlParams.get('ltv')) {
+    ltvInput.value = urlParams.get('ltv');
+  }
 
   const monthlyEl = document.getElementById('resMonthly');
   const downEl = document.getElementById('resDown');
