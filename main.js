@@ -240,8 +240,9 @@
     });
   });
 
-  /* 7. Consultation Form Handler (Direct Web Submit via FormSubmit AJAX + Fallback) */
-  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/sales@enzo.com.tw';
+  /* 7. Consultation Form Handler (Direct Web Submit via Web3Forms + 12s Timeout + Fallback) */
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_ACCESS_KEY = '93a37ca2-1398-43af-99b0-cfa69783ec1f';
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
   const formFeedback = document.getElementById('formFeedback');
@@ -255,8 +256,10 @@
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const honey = (document.getElementById('inquiryHoney')?.value || '').trim();
-      if (honey) return; // Ignore bot submissions
+      const honeyEl = document.getElementById('inquiryHoney');
+      if (honeyEl && (honeyEl.checked || (honeyEl.type !== 'checkbox' && honeyEl.value.trim()))) {
+        return; // Ignore bot submissions
+      }
 
       const name = (document.getElementById('inquiryName')?.value || '').trim();
       const phone = (document.getElementById('inquiryPhone')?.value || '').trim();
@@ -287,33 +290,31 @@
       }
       formFeedback.classList.remove('show', 'is-error', 'is-success');
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
-        const payload = {
-          姓名: name,
-          聯絡電話: phone,
-          電子信箱: email || '未填寫',
-          諮詢服務項目: service,
-          案件簡述: message,
-          _subject: subjectText,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: ''
-        };
+        const formData = new FormData();
+        formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+        formData.append('subject', subjectText);
+        formData.append('from_name', '萬甲代書地政士事務所官網');
+        formData.append('姓名', name);
+        formData.append('聯絡電話', phone);
+        formData.append('電子信箱', email || '未填寫');
+        formData.append('諮詢服務項目', service);
+        formData.append('案件簡述', message);
         if (email) {
-          payload._replyto = email;
+          formData.append('replyto', email);
         }
 
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
+          body: formData,
+          signal: controller.signal
         });
 
         const data = await res.json().catch(() => ({}));
-        const isOk = res.ok && (data.success === 'true' || data.success === true);
+        const isOk = res.ok && data.success === true;
 
         if (!isOk) {
           throw new Error(data.message || '送出時發生暫時性錯誤');
@@ -332,12 +333,15 @@
         if (feedbackTitle) feedbackTitle.textContent = '線上傳送暫時受阻，請使用備用方式聯繫';
         if (feedbackText) {
           feedbackText.textContent =
-            '目前網路或郵件閘道暫時無法連線，您可直接點擊下方按鈕開啟郵件、複製已填內容，或致電 02-2303-8801 由專人為您服務。';
+            err && err.name === 'AbortError'
+              ? '連線逾時，您可直接點擊下方按鈕開啟郵件、複製已填內容，或致電 02-2303-8801 由專人為您服務。'
+              : '目前網路或郵件閘道暫時無法連線，您可直接點擊下方按鈕開啟郵件、複製已填內容，或致電 02-2303-8801 由專人為您服務。';
         }
         if (mailtoBtn) mailtoBtn.style.display = 'inline-flex';
         if (copyInquiryBtn) copyInquiryBtn.style.display = 'inline-flex';
         formFeedback.classList.add('show', 'is-error');
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = '送出線上諮詢';

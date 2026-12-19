@@ -130,9 +130,11 @@
           </div>
 
           <div class="form-card">
-            <form id="contactForm" action="https://formsubmit.co/sales@enzo.com.tw" method="POST">
+            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="93a37ca2-1398-43af-99b0-cfa69783ec1f" />
+              <input type="hidden" name="from_name" value="萬甲代書地政士事務所官網" />
               <!-- Honeypot anti-spam field -->
-              <input type="text" id="inquiryHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+              <input type="checkbox" id="inquiryHoney" name="botcheck" style="display:none;" tabindex="-1" aria-hidden="true" />
 
               <div class="form-row">
                 <div class="form-group">
