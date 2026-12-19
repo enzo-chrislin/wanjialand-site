@@ -19,7 +19,10 @@
 - `service-tax.html`：報稅節稅、贈與繼承、信託與祭祀公業
 - `service-sales.html`：房屋土地銷售代銷與地政測量登記
 
-### 共用資源
+### 共用資源與 SEO
+- `sitemap.xml`：搜尋引擎收錄用 XML 網站地圖（對應 `https://wanjialand.com`）
+- `robots.txt`：搜尋引擎爬蟲規則與 Sitemap 指引
+- `sitemap.html`：訪客專用網頁版網站地圖
 - `styles.css`：全站樣式、下拉選單與深色模式主題設定
 - `main.js`：日夜間模式、服務篩選、跨頁網址參數預填、房貸試算、FAQ 展開與 FormSubmit 直接送出邏輯
 - `assets/`：專屬形象視覺圖（`hero-bg.jpg`、`about-office.jpg`）
