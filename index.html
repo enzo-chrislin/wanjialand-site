@@ -604,26 +604,29 @@
           </div>
 
           <div class="form-card">
-            <form id="contactForm">
+            <form id="contactForm" action="https://formsubmit.co/Wanjia8801@yahoo.com.tw" method="POST">
+              <!-- Honeypot anti-spam field -->
+              <input type="text" id="inquiryHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+
               <div class="form-row">
                 <div class="form-group">
                   <label for="inquiryName">姓名 *</label>
-                  <input type="text" id="inquiryName" placeholder="請輸入您的稱呼或姓名" required />
+                  <input type="text" id="inquiryName" name="姓名" placeholder="請輸入您的稱呼或姓名" required />
                 </div>
                 <div class="form-group">
                   <label for="inquiryPhone">聯絡電話 *</label>
-                  <input type="tel" id="inquiryPhone" placeholder="請輸入手機或市話" required />
+                  <input type="tel" id="inquiryPhone" name="聯絡電話" placeholder="請輸入手機或市話" required />
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="inquiryEmail">電子信箱</label>
-                  <input type="email" id="inquiryEmail" placeholder="example@email.com（選填）" />
+                  <input type="email" id="inquiryEmail" name="電子信箱" placeholder="example@email.com（選填）" />
                 </div>
                 <div class="form-group">
                   <label for="inquiryService">諮詢服務項目 *</label>
-                  <select id="inquiryService" required>
+                  <select id="inquiryService" name="諮詢服務項目" required>
                     <option value="買賣過戶與銀行貸款">買賣過戶與銀行貸款</option>
                     <option value="建築融資與土地開發貸款">建築融資與土地開發貸款</option>
                     <option value="報稅節稅・贈與繼承・不動產信託">報稅節稅・贈與繼承・不動產信託</option>
@@ -635,19 +638,19 @@
 
               <div class="form-group">
                 <label for="inquiryMessage">案件簡述與需求 *</label>
-                <textarea id="inquiryMessage" rows="4" placeholder="請簡述物件所在縣市、預計辦理事項或希望回電的時間..." required></textarea>
+                <textarea id="inquiryMessage" name="案件簡述" rows="4" placeholder="請簡述物件所在縣市、預計辦理事項或希望回電的時間..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-gold" style="width: 100%;">整理諮詢單並選擇聯繫方式</button>
-              <p class="form-note">※ 填寫完成後可一鍵開啟郵件寄送至事務所信箱，或複製內容直接致電／傳訊聯繫，您的資料僅供本次諮詢使用。</p>
+              <button type="submit" id="submitBtn" class="btn btn-gold" style="width: 100%;">送出線上諮詢</button>
+              <p class="form-note">※ 送出後系統會直接將您的諮詢內容寄送至事務所信箱（Wanjia8801@yahoo.com.tw），您的資料僅供本次諮詢聯繫使用。</p>
 
               <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
-                <h4>諮詢內容已整理完成！</h4>
-                <p>請選擇以下最方便的方式將諮詢單送交給萬甲團隊，我們將儘速為您服務：</p>
-                <div class="feedback-actions">
-                  <a href="mailto:Wanjia8801@yahoo.com.tw" id="mailtoSendBtn" class="btn btn-navy btn-sm">開啟郵件直接寄出</a>
-                  <button type="button" id="copyInquiryBtn" class="btn btn-outline-navy btn-sm">一鍵複製諮詢內容</button>
-                  <a href="tel:0223038801" class="btn btn-outline-navy btn-sm">立即撥打 02-2303-8801</a>
+                <h4 id="feedbackTitle">已成功送出線上諮詢！</h4>
+                <p id="feedbackText">我們已收到您的諮詢訊息，萬甲代書團隊將儘速與您聯繫。如有急件也歡迎直接來電洽詢。</p>
+                <div class="feedback-actions" id="feedbackActions">
+                  <a href="tel:0223038801" class="btn btn-navy btn-sm">急件直撥 02-2303-8801</a>
+                  <a href="mailto:Wanjia8801@yahoo.com.tw" id="mailtoSendBtn" class="btn btn-outline-navy btn-sm" style="display:none;">改用郵件軟體寄出</a>
+                  <button type="button" id="copyInquiryBtn" class="btn btn-outline-navy btn-sm" style="display:none;">一鍵複製諮詢內容</button>
                 </div>
               </div>
             </form>

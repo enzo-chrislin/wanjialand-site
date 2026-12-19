@@ -1492,6 +1492,22 @@ section.section {
   display: block;
 }
 
+.form-feedback.is-success {
+  background: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.42);
+}
+
+.form-feedback.is-error {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.38);
+}
+
+.btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
+  transform: none;
+}
+
 .form-feedback h4 {
   font-family: var(--font-serif);
   color: var(--text-primary);

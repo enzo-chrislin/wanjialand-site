@@ -219,16 +219,23 @@
     });
   });
 
-  /* 7. Consultation Form Handler (Static-Site Ready with Mailto + Clipboard) */
+  /* 7. Consultation Form Handler (Direct Web Submit via FormSubmit AJAX + Fallback) */
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/Wanjia8801@yahoo.com.tw';
   const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
   const formFeedback = document.getElementById('formFeedback');
+  const feedbackTitle = document.getElementById('feedbackTitle');
+  const feedbackText = document.getElementById('feedbackText');
   const mailtoBtn = document.getElementById('mailtoSendBtn');
   const copyInquiryBtn = document.getElementById('copyInquiryBtn');
   let lastFormattedSummary = '';
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const honey = (document.getElementById('inquiryHoney')?.value || '').trim();
+      if (honey) return; // Ignore bot submissions
 
       const name = (document.getElementById('inquiryName')?.value || '').trim();
       const phone = (document.getElementById('inquiryPhone')?.value || '').trim();
@@ -245,14 +252,77 @@
         `案件說明：${message}`
       ].join('\n');
 
-      const subject = encodeURIComponent(`【萬甲代書官網諮詢】${service} - ${name}`);
-      const body = encodeURIComponent(lastFormattedSummary);
+      const subjectText = `【萬甲代書官網諮詢】${service} - ${name}`;
       if (mailtoBtn) {
-        mailtoBtn.setAttribute('href', `mailto:Wanjia8801@yahoo.com.tw?subject=${subject}&body=${body}`);
+        mailtoBtn.setAttribute(
+          'href',
+          `mailto:Wanjia8801@yahoo.com.tw?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(lastFormattedSummary)}`
+        );
       }
 
-      formFeedback.classList.add('show');
-      formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '正在送出諮詢，請稍候...';
+      }
+      formFeedback.classList.remove('show', 'is-error', 'is-success');
+
+      try {
+        const payload = {
+          姓名: name,
+          聯絡電話: phone,
+          電子信箱: email || '未填寫',
+          諮詢服務項目: service,
+          案件簡述: message,
+          _subject: subjectText,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: ''
+        };
+        if (email) {
+          payload._replyto = email;
+        }
+
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        const isOk = res.ok && (data.success === 'true' || data.success === true);
+
+        if (!isOk) {
+          throw new Error(data.message || '送出時發生暫時性錯誤');
+        }
+
+        if (feedbackTitle) feedbackTitle.textContent = '已成功送出線上諮詢！';
+        if (feedbackText) {
+          feedbackText.textContent =
+            '感謝您的填寫！系統已將諮詢單送交萬甲代書地政士事務所，專人將儘速與您聯繫。如有急件歡迎直接來電。';
+        }
+        if (mailtoBtn) mailtoBtn.style.display = 'none';
+        if (copyInquiryBtn) copyInquiryBtn.style.display = 'none';
+        formFeedback.classList.add('show', 'is-success');
+        contactForm.reset();
+      } catch (err) {
+        if (feedbackTitle) feedbackTitle.textContent = '線上傳送暫時受阻，請使用備用方式聯繫';
+        if (feedbackText) {
+          feedbackText.textContent =
+            '目前網路或郵件閘道暫時無法連線，您可直接點擊下方按鈕開啟郵件、複製已填內容，或致電 02-2303-8801 由專人為您服務。';
+        }
+        if (mailtoBtn) mailtoBtn.style.display = 'inline-flex';
+        if (copyInquiryBtn) copyInquiryBtn.style.display = 'inline-flex';
+        formFeedback.classList.add('show', 'is-error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '送出線上諮詢';
+        }
+        formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
   }
 
