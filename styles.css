@@ -1552,7 +1552,7 @@ section.section {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 22px;
+  padding: 22px 64px 8px 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
