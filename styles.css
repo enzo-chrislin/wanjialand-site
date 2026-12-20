@@ -1156,7 +1156,13 @@ section.section {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
   gap: 28px;
-  align-items: stretch;
+  align-items: start;
+}
+
+.property-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .property-featured {
@@ -1211,6 +1217,7 @@ section.section {
 
 .property-price {
   text-align: right;
+  flex-shrink: 0;
 }
 
 .property-price .price-main {
@@ -1277,6 +1284,8 @@ section.section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
 }
 
 .property-entrust h3 {
@@ -1869,6 +1878,10 @@ section.section {
   .property-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .property-entrust {
+    position: static;
   }
 
   .about-floating-badge {
