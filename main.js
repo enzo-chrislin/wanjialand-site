@@ -202,17 +202,6 @@
     });
   });
 
-  // Property card one-click calc link
-  const propCalcBtn = document.getElementById('calcPropertyBtn');
-  if (propCalcBtn) {
-    propCalcBtn.addEventListener('click', () => {
-      presetBtns.forEach((b) => b.classList.remove('active'));
-      const firstPreset = document.querySelector('.preset-btn[data-price="480"]');
-      if (firstPreset) firstPreset.classList.add('active');
-      applyPreset(480, 80, 2.185, 30);
-    });
-  }
-
   updateCalculator();
 
   /* 6. FAQ Accordion */
